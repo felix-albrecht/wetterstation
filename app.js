@@ -50,22 +50,24 @@ async function loadData(name) {            // name e.g. "years", "year/2015"
   return r.json();
 }
 
-// Year palette: matplotlib "inferno" (calm, ordered dark→bright) instead of a
-// busy rainbow, so years read as a progression.
-const INFERNO = [
-  [0, 0, 4], [40, 11, 84], [101, 21, 110], [159, 42, 99],
-  [212, 72, 66], [245, 125, 21], [250, 193, 39], [252, 255, 164],
+// Year palette: matplotlib "viridis" (calm, ordered) instead of a busy rainbow.
+// We sample only its bright half (teal → green → yellow), since the dark navy
+// low end of viridis/inferno is hard to read on the dark page background.
+const VIRIDIS = [
+  [68, 1, 84], [72, 40, 120], [62, 73, 137], [49, 104, 142], [38, 130, 142],
+  [31, 158, 137], [53, 183, 121], [109, 205, 89], [180, 222, 44], [253, 231, 37],
 ];
-function infernoColor(t) {
+function viridisColor(t) {
   t = Math.max(0, Math.min(1, t));
-  const seg = t * (INFERNO.length - 1);
-  const i = Math.min(INFERNO.length - 2, Math.floor(seg));
+  const seg = t * (VIRIDIS.length - 1);
+  const i = Math.min(VIRIDIS.length - 2, Math.floor(seg));
   const f = seg - i;
-  const c = INFERNO[i].map((a, k) => Math.round(a + (INFERNO[i + 1][k] - a) * f));
+  const c = VIRIDIS[i].map((a, k) => Math.round(a + (VIRIDIS[i + 1][k] - a) * f));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 function yearColor(i, n) {
-  return infernoColor(0.12 + (n > 1 ? i / (n - 1) : 0) * 0.78);
+  // map years to the bright 0.42–1.0 stretch of viridis
+  return viridisColor(0.42 + (n > 1 ? i / (n - 1) : 0) * 0.58);
 }
 
 // monthly value array for a metric of one year
