@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wetterstation KHG – Analyse</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Wetterstation KHG</h1>
+      <p>Gräfelfing, Bayern — Rohdaten-Analyse <span id="range-label"></span></p>
+    </div>
+    <a class="src" href="https://ag.wetterstation.mykhg.de/Wetterdaten/Rohdaten/" target="_blank" rel="noopener">Datenquelle ↗</a>
+  </header>
+
+  <section id="loader" class="loader">
+    <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+    <p id="loader-text">Lade Jahresliste …</p>
+  </section>
+
+  <nav id="tabs" class="tabs hidden"></nav>
+
+  <main id="dashboard" class="dashboard hidden">
+
+    <section class="panel" data-tab="temperature">
+      <h2>🌡️ Temperatur</h2>
+      <div class="grid2">
+        <figure><figcaption>Ø Jahrestemperatur (Keller)</figcaption><canvas id="temp-year"></canvas></figure>
+        <figure><figcaption>Ø Monatstemperatur je Jahr (Keller)</figcaption><canvas id="temp-month"></canvas></figure>
+      </div>
+      <figure class="full"><figcaption>Monats-Ø Temperatur je Jahr — Heatmap</figcaption><div id="temp-heatmap" class="heatmap"></div></figure>
+    </section>
+
+    <section class="panel" data-tab="global">
+      <h2>🌍 Vergleich mit dem globalen Temperaturtrend</h2>
+      <p class="note" id="global-note"></p>
+      <figure class="full"><figcaption>Jahres-Temperaturanomalie: Gräfelfing vs. global (gegen Mittel des gemeinsamen Zeitraums)</figcaption><canvas id="global-anom"></canvas></figure>
+      <div class="trend-stats" id="trend-stats"></div>
+    </section>
+
+    <section class="panel" data-tab="rain">
+      <h2>🌧️ Niederschlag</h2>
+      <div class="grid2">
+        <figure><figcaption>Niederschlag gesamt pro Jahr (Keller)</figcaption><canvas id="rain-year"></canvas></figure>
+        <figure><figcaption>Niederschlag pro Monat &amp; Jahr (Keller)</figcaption><canvas id="rain-month"></canvas></figure>
+      </div>
+    </section>
+
+    <section class="panel" data-tab="humidity">
+      <h2>💧 Luftfeuchtigkeit</h2>
+      <div class="grid2">
+        <figure><figcaption>Ø rel. Luftfeuchte pro Jahr (Keller)</figcaption><canvas id="hum-year"></canvas></figure>
+        <figure><figcaption>Ø Luftfeuchte pro Monat &amp; Jahr (Keller)</figcaption><canvas id="hum-month"></canvas></figure>
+      </div>
+    </section>
+
+    <section class="panel" data-tab="pressure">
+      <h2>📊 Luftdruck</h2>
+      <div class="grid2">
+        <figure><figcaption>Ø Luftdruck pro Jahr (Keller)</figcaption><canvas id="press-year"></canvas></figure>
+        <figure><figcaption>Ø Luftdruck pro Monat &amp; Jahr (Keller)</figcaption><canvas id="press-month"></canvas></figure>
+      </div>
+    </section>
+
+    <section class="panel" data-tab="wind">
+      <h2>🌬️ Wind</h2>
+      <div class="grid2">
+        <figure><figcaption>Ø Windgeschwindigkeit pro Jahr (Dach)</figcaption><canvas id="wind-year"></canvas></figure>
+        <figure><figcaption>Ø Windgeschwindigkeit pro Monat &amp; Jahr (Dach)</figcaption><canvas id="wind-month"></canvas></figure>
+      </div>
+      <figure class="rose"><figcaption>Windrose — Ø Geschwindigkeit je Richtung (Dach)</figcaption><canvas id="wind-rose"></canvas></figure>
+    </section>
+
+    <section class="panel" data-tab="solar">
+      <h2>☀️ Sonneneinstrahlung</h2>
+      <p class="note" id="solar-note"></p>
+      <div class="grid2">
+        <figure><figcaption>Ø Sonneneinstrahlung pro Jahr (Dach)</figcaption><canvas id="solar-year"></canvas></figure>
+        <figure><figcaption>Ø Sonneneinstrahlung pro Monat &amp; Jahr (Dach)</figcaption><canvas id="solar-month"></canvas></figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span id="foot-status"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
