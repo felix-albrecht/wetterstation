@@ -442,10 +442,9 @@ function renderClimateReferences() {
   panelNote("temperature", base);
   panelNote("rain", base + " Verglichen wird die mittlere Monatssumme.");
   panelNote("humidity", base);
-  panelNote("pressure", base +
-    " Hinweis: Der Stationsdruck ist auf Stationshöhe gemessen – ein kleiner Niveau-Versatz zur Reanalyse ist normal.");
+  panelNote("pressure", base);
   panelNote("wind", base +
-    " Hinweis: ERA5 ist 10-m-Wind; die Dachstation liegt expositionsbedingt meist höher.");
+    " Hinweis: ERA5 ist 10-m-Wind; die Dachstation liegt aber auf ca. 20 m.");
 }
 
 // ── tabs ─────────────────────────────────────────────────────────────────────
